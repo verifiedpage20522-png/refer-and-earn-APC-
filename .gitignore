@@ -1,0 +1,5 @@
+uploads/
+apc.sqlite
+sessions.sqlite
+.env
+node_modules/

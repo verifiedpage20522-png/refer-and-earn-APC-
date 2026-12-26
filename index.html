@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d19"><title>APC — Refer & Earn</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="brand" href="/"> <span class="logo">A</span> APC <small>REFER & EARN</small></a><nav><a href="#how">How it works</a><button id="signinTop" class="ghost">Sign in</button><button id="joinTop" class="primary">Join APC</button></nav></header>
+<main><section class="hero"><div><span class="eyebrow">INVITE • VERIFY • EARN</span><h1>Earn <em>₦5,000</em><br>for every referral.</h1><p>Share your unique referral link. When a friend registers and verifies their email, your ₦5,000 reward is added to your wallet.</p><button class="primary" id="joinHero">Create free account</button><small>Before any withdrawal you must deposit ₦1,000 to the APC account and get receipt approval.</small></div><div class="hero-card"><span>REWARD PER VERIFIED REFERRAL</span><strong>₦5,000</strong><div class="line"></div><p>Minimum withdrawal</p><b>₦15,000</b><p class="muted">Deposit ₦1,000 first, then withdraw from ₦15,000.</p></div></section>
+<section class="steps" id="how"><h2>How APC works</h2><div class="stepgrid"><article><b>01</b><h3>Register</h3><p>Create your account and verify your email address.</p></article><article><b>02</b><h3>Invite friends</h3><p>Share your personal referral link with friends.</p></article><article><b>03</b><h3>Earn & withdraw</h3><p>Receive ₦5,000 per verified referral. Deposit ₦1,000, submit receipt, then withdraw from ₦15,000.</p></article></div></section>
+<section id="auth" class="auth"><div class="authbox"><div class="tabs"><button class="tab active" data-tab="register">Create account</button><button class="tab" data-tab="login">Sign in</button></div>
+<form id="register"><h2>Join APC</h2><label>Full name<input name="name" required minlength="2"></label><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="10" required placeholder="At least 10 characters"></label><button class="primary full">Create account</button><p class="hint">We will email you a verification link before activating your account.</p></form>
+<form id="login" hidden><h2>Welcome back</h2><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="primary full">Sign in</button></form><p id="msg" class="msg"></p></div></section>
+<section id="dashboard" hidden><div class="dashhead"><div><span class="eyebrow">MEMBER DASHBOARD</span><h2>Welcome, <span id="memberName"></span></h2></div><button id="logout" class="ghost">Sign out</button></div>
+<div class="wallets"><article class="wallet"><span>AVAILABLE BALANCE</span><strong id="balance">₦0.00</strong><small>Withdrawals unlock at ₦15,000 after ₦1,000 deposit approval.</small></article><article><span>LIFETIME EARNED</span><strong id="earned">₦0.00</strong></article><article><span>VERIFIED REFERRALS</span><strong id="referrals">0</strong></article></div>
+<div class="dashgrid"><article class="panel"><h3>Your referral link</h3><p>Share this link. You earn ₦5,000 when your referral verifies their email.</p><div class="copy"><input id="refLink" readonly><button id="copy" class="primary">Copy</button></div></article><article class="panel"><h3>Withdraw earnings</h3><p id="withdrawHint">Minimum withdrawal: ₦15,000. You must complete the ₦1,000 deposit step first.</p><form id="withdraw"><label>Amount (₦)<input name="amount" type="number" min="15000" step="0.01" required></label><button class="primary full" id="withdrawBtn">Request withdrawal</button></form></article></div>
+
+<article class="panel" id="depositPanel">
+  <h3>Deposit ₦1,000 before withdrawal</h3>
+  <p class="deposit-req"><strong>Required:</strong> Transfer <b>₦1,000</b> to the APC receiving account below, then upload only your payment receipt and request approval. Withdrawals stay locked until an administrator approves your receipt.</p>
+  <div class="bankrow"><span>Bank</span><b>Moniepoint</b><button class="ghost copybank" data-copy="Moniepoint">Copy</button></div>
+  <div class="bankrow"><span>Account name</span><b>Omefe Samuel Chukwuma</b><button class="ghost copybank" data-copy="Omefe Samuel Chukwuma">Copy</button></div>
+  <div class="bankrow"><span>Account number</span><b>8104928559</b><button class="ghost copybank" data-copy="8104928559">Copy</button></div>
+  <div class="bankrow"><span>Amount to send</span><b>₦1,000.00</b></div>
+  <div id="depositStatus" class="deposit-status"></div>
+  <form id="depositForm" class="deposit-form">
+    <label>Transaction / receipt reference<input name="receipt_ref" required minlength="3" placeholder="e.g. bank transfer ID or USSD reference"></label>
+    <label>Optional note<textarea name="receipt_note" rows="2" maxlength="500" placeholder="Any extra detail for the admin"></textarea></label>
+    <label>Receipt image (optional)<input type="file" id="receiptFile" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    <p class="hint">Upload a clear photo or screenshot of the transfer receipt only. Max ~900 KB.</p>
+    <button class="primary full" type="submit">Submit receipt &amp; request approval</button>
+  </form>
+</article>
+
+<article class="panel"><h3>APC receiving account</h3><p>Account details for the mandatory ₦1,000 deposit before withdrawal.</p><div class="bankrow"><span>Bank</span><b>Moniepoint</b><button class="ghost copybank" data-copy="Moniepoint">Copy</button></div><div class="bankrow"><span>Account name</span><b>Omefe Samuel Chukwuma</b><button class="ghost copybank" data-copy="Omefe Samuel Chukwuma">Copy</button></div><div class="bankrow"><span>Account number</span><b>8104928559</b><button class="ghost copybank" data-copy="8104928559">Copy</button></div></article>
+<article class="panel"><h3>Withdrawal history</h3><div id="history">No withdrawal requests yet.</div></article>
+<article class="panel"><h3>Deposit history</h3><div id="depositHistory">No deposit receipts yet.</div></article>
+<article id="admin" class="panel" hidden><h3>Administrator panel</h3><p>Registered members: <b id="userCount">0</b></p>
+  <h4 style="margin-top:18px">Pending deposit receipts</h4>
+  <div id="depositRequests"></div>
+  <h4 style="margin-top:18px">Withdrawal requests</h4>
+  <div id="requests"></div>
+</article>
+</section></main><footer><b>APC Refer & Earn</b><span>Referral rewards are subject to verification, fraud checks and the published platform terms. A ₦1,000 deposit with approved receipt is required before any withdrawal.</span></footer><div id="toast"></div><script src="/app.js"></script></body></html>
